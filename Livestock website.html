@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diatshwana's Livestock and Meat Supplies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/3b161c540c.js" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --secondary: #795548;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --accent: #F9A825;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f9fa;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dc9155fe-99a1-4c9d-8418-05d6718875d1.png') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Livestock Grid */
+        .livestock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .livestock-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .livestock-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .livestock-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .livestock-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .livestock-card:hover .livestock-image img {
+            transform: scale(1.05);
+        }
+
+        .livestock-info {
+            padding: 1.5rem;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Email Quote Button */
+        .email-btn {
+            background-color: var(--accent);
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .email-btn i {
+            margin-left: 0.5rem;
+        }
+
+        .email-btn:hover {
+            background-color: #e69900;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0;
+                width: 100%;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 1rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-paw"></i>
+                    Diatshwana's Livestock
+                </a>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#livestock">Menu</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Livestock & Meat Supplies</h1>
+                <p>Your trusted source for high-quality cattle and goats with fair prices and exceptional service.</p>
+                <a href="#livestock" class="btn">View Our Livestock</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Diatshwana's Livestock and Meat Supplies has been a trusted name in the industry for over 10 years. We pride ourselves on providing high-quality livestock and meat products to customers across the region.</p>
+                    <p>Our mission is to deliver healthy, well-cared-for animals at fair prices while maintaining the highest standards of animal welfare and customer service.</p>
+                    <p>With a team of experienced livestock specialists, we ensure that all our animals are sourced from reputable farms and are in excellent health before reaching our customers.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/99c66b2c-f48a-4bc5-ace4-6c1f22679f72.png" alt="Farm landscape with healthy livestock grazing in green pastures">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Livestock (Menu) Section -->
+    <section id="livestock" style="background-color: #f0f7f0;">
+        <div class="container">
+            <h2 class="section-title">Our Livestock</h2>
+            <p class="text-center" style="text-align: center; margin-bottom: 2rem;">Browse our selection of high-quality cattle and goats. Prices vary based on size, breed, and market conditions.</p>
+            
+            <h3 style="text-align: center; margin-top: 3rem;">Cattle (R10,000 - R19,000)</h3>
+            <div class="livestock-grid">
+                <div class="livestock-card">
+                    <div class="livestock-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2ae0ef1d-b685-402b-9f28-fb5265cf14d7.png" alt="Healthy Brahman bull with distinctive hump and loose skin">
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Brahman Cattle</h3>
+                        <p>Quality Brahman bulls and cows, known for their heat tolerance and disease resistance.</p>
+                        <p class="price">R10,000 - R19,000</p>
+                        <button class="btn request-quote" data-animal="Brahman Cattle">Request Quote</button>
+                    </div>
+                </div>
+                
+                <div class="livestock-card">
+                    <div class="livestock-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f5227676-f309-4996-b83d-17f5128c7939.png" alt="Black Angus cattle in a field with shiny coats and muscular build">
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Angus Cattle</h3>
+                        <p>Premium Black Angus cattle, prized for their marbled meat and gentle temperament.</p>
+                        <p class="price">R12,000 - R19,000</p>
+                        <button class="btn request-quote" data-animal="Angus Cattle">Request Quote</button>
+                    </div>
+                </div>
+                
+                <div class="livestock-card">
+                    <div class="livestock-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a34b4dff-c984-4012-ae09-1415dcea6a3a.png" alt="Hereford cattle with red bodies and white faces grazing in pasture">
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Hereford Cattle</h3>
+                        <p>Robust Hereford cattle, excellent for both meat production and breeding purposes.</p>
+                        <p class="price">R11,000 - R18,000</p>
+                        <button class="btn request-quote" data-animal="Hereford Cattle">Request Quote</button>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="text-align: center; margin-top: 3rem;">Goats (R1,000 - R2,500)</h3>
+            <div class="livestock-grid">
+                <div class="livestock-card">
+                    <div class="livestock-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e33e016d-9d9e-4d42-a388-a661a21f9211.png" alt="Boer goats with white bodies and red heads in a pasture setting">
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Boer Goats</h3>
+                        <p>Quality Boer goats, known for their fast growth rate and excellent meat quality.</p>
+                        <p class="price">R1,000 - R2,500</p>
+                        <button class="btn request-quote" data-animal="Boer Goats">Request Quote</button>
+                    </div>
+                </div>
+                
+                <div class="livestock-card">
+                    <div class="livestock-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f1127e8e-ada4-4ef3-bbf7-c8820faa424e.png" alt="Mixed breed goats of various colors in a farm environment">
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Mixed Breed Goats</h3>
+                        <p>Hardy mixed breed goats, ideal for various farming needs and meat production.</p>
+                        <p class="price">R1,000 - R2,200</p>
+                        <button class="btn request-quote" data-animal="Mixed Breed Goats">Request Quote</button>
+                    </div>
+                </div>
+                
+                <div class="livestock-card">
+                    <div class="livestock-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/78dcb3e6-ba42-4178-a1fd-9194d27cd915.png" alt="Young goat kids playing in a pen with feeding troughs visible">
+                    </div>
+                    <div class="livestock-info">
+                        <h3>Young Goats</h3>
+                        <p>Healthy young goats, perfect for starting or expanding your herd.</p>
+                        <p class="price">R1,000 - R1,800</p>
+                        <button class="btn request-quote" data-animal="Young Goats">Request Quote</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="mailto:orders@diatshwanaslivestock.co.za?subject=Quotation Request for Livestock" class="btn email-btn">
+                    Request Custom Quotation <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Livestock Sales</h3>
+                    <p>We offer a wide selection of quality cattle and goats for various needs including breeding, meat production, and farming.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Meat Supplies</h3>
+                    <p>Premium quality meat cuts from our carefully raised livestock, processed to the highest standards of hygiene and quality.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Delivery Services</h3>
+                    <p>We provide reliable delivery services to ensure your livestock or meat products reach you safely and on time.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Consultation</h3>
+                    <p>Our experienced team offers consultation services to help you choose the right livestock for your specific needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> 1910 Unit 8 Ga-Rankuwa</p>
+                        <p><i class="fas fa-phone"></i> +27 67 273 6902</p>
+                        <p><i class="fas fa-envelope"></i> info@diatshwanaslivestock.co.za</p>
+                        <p><i class="fas fa-clock"></i> Monday-Friday: 8AM-6PM, Saturday: 9AM-1PM</p>
+                    </div>
+                    <div class="map" style="height: 250px; background-color: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <p>Map would be embedded here</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Diatshwana's Livestock</h3>
+                    <p>Your trusted partner for quality livestock and meat supplies. Committed to excellence since 2010.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#home" style="color: white;">Home</a></p>
+                    <p><a href="#about" style="color: white;">About Us</a></p>
+                    <p><a href="#services" style="color: white;">Our Services</a></p>
+                    <p><a href="#livestock" style="color: white;">Livestock Menu</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 1910 Unit 8 Ga-Rankuwa</p>
+                    <p><i class="fas fa-phone"></i> +27 67 273 6902</p>
+                    <p><i class="fas fa-envelope"></i> info@diatshwanaslivestock.co.za</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Diatshwana's Livestock and Meat Supplies. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    navMenu.classList.remove('show');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // In a real application, you would send this data to a server
+                // For this example, we'll just show an alert
+                alert(`Thank you for your message, ${name}! We will get back to you soon at ${email}.`);
+                contactForm.reset();
+            });
+        }
+        
+        // Quote Request Buttons
+        const quoteButtons = document.querySelectorAll('.request-quote');
+        quoteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const animalType = this.getAttribute('data-animal');
+                const subject = `Quotation Request for ${animalType}`;
+                const body = `I am interested in receiving a quotation for ${animalType}. Please provide me with more information and pricing details.`;
+                
+                // Open email client with pre-filled content
+                window.location.href = `mailto:orders@diatshwanaslivestock.co.za?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            });
+        });
+    </script>
+</body>
+</html>
